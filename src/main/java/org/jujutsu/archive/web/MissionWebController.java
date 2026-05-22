@@ -18,7 +18,6 @@ import java.util.List;
  * Возвращает Thymeleaf-страницы (templates/*.html).
  */
 @Controller
-@RequestMapping("/")
 public class MissionWebController {
 
     private final MissionImportService importService;
@@ -34,7 +33,7 @@ public class MissionWebController {
     }
 
     /** Главная страница — список миссий + форма загрузки. */
-    @GetMapping
+    @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("missions", archiveService.findAll());
         return "index";
