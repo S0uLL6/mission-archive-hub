@@ -1,0 +1,52 @@
+@startuml Sequence-Report
+title HTTP-запрос: формирование отчёта по сохранённой миссии
+
+actor "Маг (браузер)" as User
+participant "DispatcherServlet" as Dispatcher
+participant "MissionWebController" as Controller
+participant "MissionArchiveService" as ArchiveSvc
+participant "MissionRepository" as Repo
+database "PostgreSQL" as DB
+participant "ReportService" as ReportSvc
+participant "MissionReport\n(Strategy + Decorator)" as Report
+participant "Thymeleaf engine" as Tpl
+
+User -> Dispatcher: GET /missions/{id}/report?type=DETAILED&stats=true
+activate Dispatcher
+Dispatcher -> Controller: report(id, type, stats)
+activate Controller
+
+Controller -> ArchiveSvc: findById(id)
+activate ArchiveSvc
+ArchiveSvc -> Repo: findById(id)
+activate Repo
+Repo -> DB: SELECT mission JOIN curse, sorcerers, techniques, ...
+DB --> Repo: rows
+Repo --> ArchiveSvc: Mission
+deactivate Repo
+ArchiveSvc -> ArchiveSvc: initialize() — догружает lazy-связи
+ArchiveSvc --> Controller: Mission
+deactivate ArchiveSvc
+
+Controller -> ReportSvc: generate(mission, DETAILED, stats=true)
+activate ReportSvc
+ReportSvc -> ReportSvc: new DetailedReport()
+ReportSvc -> ReportSvc: new StatisticsDecorator(detailed)
+ReportSvc -> Report: build(mission)
+activate Report
+Report --> ReportSvc: List<ReportSection>
+deactivate Report
+ReportSvc --> Controller: List<ReportSection>
+deactivate ReportSvc
+
+Controller -> Controller: model.addAttribute("sections", ...)
+Controller --> Dispatcher: view "report"
+deactivate Controller
+Dispatcher -> Tpl: render report.html
+activate Tpl
+Tpl --> Dispatcher: HTML
+deactivate Tpl
+Dispatcher --> User: 200 OK + HTML отчёта
+deactivate Dispatcher
+
+@enduml

@@ -1,0 +1,31 @@
+[MISSION]
+missionId=M-2024-031
+date=2024-05-22
+location=Сендай, Мияги
+outcome=FAILURE
+damageCost=11200000
+note=Проклятие сбежало, требуется повторная операция
+
+[CURSE]
+name=Безымянное проклятие класса 2
+threatLevel=HIGH
+
+[SORCERER]
+name=Нанами Кэнто
+rank=GRADE_1
+
+[SORCERER]
+name=Нобара Кугисаки
+rank=GRADE_3
+
+[TECHNIQUE]
+name=Соотношение
+type=ATTACK
+owner=Нанами Кэнто
+damage=850000
+
+[TECHNIQUE]
+name=Резонанс гвоздей
+type=ATTACK
+owner=Нобара Кугисаки
+damage=430000

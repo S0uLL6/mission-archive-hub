@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mission>
+    <missionId>M-2024-055</missionId>
+    <date>2024-07-10</date>
+    <location>Киото, Префектурная школа магии</location>
+    <outcome>SUCCESS</outcome>
+    <damageCost>800000</damageCost>
+    <note>Учебная операция, потерь нет</note>
+
+    <curse>
+        <name>Проклятый дух класса 3</name>
+        <threatLevel>MEDIUM</threatLevel>
+    </curse>
+
+    <sorcerers>
+        <sorcerer>
+            <name>Тодо Аой</name>
+            <rank>1</rank>
+        </sorcerer>
+        <sorcerer>
+            <name>Мутта Касуми</name>
+            <rank>3</rank>
+        </sorcerer>
+    </sorcerers>
+
+    <techniques>
+        <technique>
+            <name>Boogie Woogie</name>
+            <type>SPATIAL</type>
+            <owner>Тодо Аой</owner>
+            <damage>0</damage>
+        </technique>
+        <technique>
+            <name>Бесконечный дракон-змей</name>
+            <type>ATTACK</type>
+            <owner>Мутта Касуми</owner>
+            <damage>500000</damage>
+        </technique>
+    </techniques>
+</mission>

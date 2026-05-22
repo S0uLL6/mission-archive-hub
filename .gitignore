@@ -1,0 +1,22 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+!test-missions/*.log
+build/
+.gradle/
+.mvn/
+mvnw
+mvnw.cmd
+HELP.md
+
+# Временные файлы MS Office (создаются при открытом документе)
+~$*
+
+# Личные файлы — не для публикации в репозитории
+ОБЪЯСНЕНИЕ.html
+ПАТТЕРНЫ.html
+PUSH_TO_GITHUB.sh
+Отчет_ЛР3.docx

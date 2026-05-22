@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${reportTitle} + ' — ' + ${mission.missionId}">Отчёт</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <a href="/" class="brand">⚡ Архив миссий</a>
+    </div>
+</header>
+<main class="container">
+    <a th:href="@{'/missions/' + ${mission.id}}" class="back-link">← К миссии</a>
+
+    <section class="card">
+        <div class="report-header">
+            <h2 th:text="${reportTitle}"></h2>
+            <div class="muted">
+                Миссия: <strong th:text="${mission.missionId}"></strong> · <span th:text="${mission.date}"></span>
+                <span th:if="${statsIncluded}" class="format-tag">+ статистика</span>
+            </div>
+        </div>
+
+        <div th:each="section : ${sections}" class="report-section">
+            <h3 th:text="${section.title}"></h3>
+
+            <table th:if="${not #maps.isEmpty(section.rows)}" class="kv-table">
+                <tr th:each="row : ${section.rows}">
+                    <td class="kv-key" th:text="${row.key}"></td>
+                    <td class="kv-value" th:text="${row.value}"></td>
+                </tr>
+            </table>
+
+            <table th:if="${section.hasTable}" class="data-table">
+                <thead>
+                    <tr><th th:each="h : ${section.tableHeaders}" th:text="${h}"></th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${section.tableRows}">
+                        <td th:each="cell : ${row}" th:text="${cell}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(section.tableRows)}">
+                        <td th:attr="colspan=${#lists.size(section.tableHeaders)}" class="muted">— нет данных —</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <span class="muted">ЛР3 ТТП · МИФИ · 2026 · mission-archive-hub</span>
+    </div>
+</footer>
+</body>
+</html>

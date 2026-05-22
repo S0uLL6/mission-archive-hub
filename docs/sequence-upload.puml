@@ -1,0 +1,56 @@
+@startuml Sequence-Upload
+title HTTP-запрос: загрузка миссии (multipart upload)
+
+actor "Маг (браузер)" as User
+participant "DispatcherServlet" as Dispatcher
+participant "MissionWebController" as Controller
+participant "MissionImportService" as ImportSvc
+participant "ParserRegistry" as Registry
+participant "JsonMissionParser\n(или другой)" as Parser
+participant "MissionRepository" as Repo
+database "PostgreSQL" as DB
+
+User -> Dispatcher: POST /missions/upload\n(multipart/form-data)
+activate Dispatcher
+Dispatcher -> Controller: upload(MultipartFile)
+activate Controller
+
+Controller -> ImportSvc: importMission(filename, inputStream)
+activate ImportSvc
+
+ImportSvc -> Registry: getParser(filename)
+activate Registry
+Registry --> ImportSvc: MissionParser
+deactivate Registry
+
+ImportSvc -> Parser: parse(inputStream)
+activate Parser
+Parser --> ImportSvc: Mission (нормализован)
+deactivate Parser
+
+ImportSvc -> Repo: findByMissionId(id)
+activate Repo
+Repo -> DB: SELECT
+DB --> Repo: rows
+Repo --> ImportSvc: Optional<Mission>
+deactivate Repo
+
+alt миссии нет в архиве
+    ImportSvc -> Repo: save(newMission)
+    Repo -> DB: INSERT (cascade INSERT всех связей)
+else миссия уже есть → upsert
+    ImportSvc -> ImportSvc: mergeInto(existing, parsed)
+    ImportSvc -> Repo: save(existing)
+    Repo -> DB: UPDATE (orphanRemoval сбрасывает старые связи)
+end
+Repo --> ImportSvc: saved Mission
+
+ImportSvc --> Controller: Mission
+deactivate ImportSvc
+
+Controller --> Dispatcher: redirect:/ + flash success
+deactivate Controller
+Dispatcher --> User: 302 Redirect → GET /
+deactivate Dispatcher
+
+@enduml

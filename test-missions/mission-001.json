@@ -1,0 +1,64 @@
+{
+  "missionId": "M-2024-017",
+  "date": "2024-03-15",
+  "location": "Синдзюку, Токио",
+  "outcome": "SUCCESS",
+  "damageCost": 4500000,
+  "missionAge": "2024-03-15T23:14:00",
+  "note": "Проклятие уничтожено без потерь среди гражданских",
+
+  "curse": {
+    "name": "Высокоуровневый дух",
+    "threatLevel": "SPECIAL_GRADE"
+  },
+
+  "sorcerers": [
+    { "name": "Годжо Сатору",   "rank": "SPECIAL_GRADE" },
+    { "name": "Итадори Юдзи",   "rank": "1" },
+    { "name": "Фусигуро Мегуми","rank": "2" }
+  ],
+
+  "techniques": [
+    { "name": "Бесконечность",      "type": "BARRIER",  "owner": "Годжо Сатору",    "damage": 0 },
+    { "name": "Полое фиолетовое",   "type": "ATTACK",   "owner": "Годжо Сатору",    "damage": 9000000 },
+    { "name": "Десять теней",       "type": "SUMMON",   "owner": "Фусигуро Мегуми", "damage": 1200000 }
+  ],
+
+  "economicAssessment": {
+    "totalDamageCost": 4500000,
+    "infrastructureDamage": 3000000,
+    "commercialDamage": 1200000,
+    "transportDamage": 300000,
+    "recoveryEstimateDays": 14,
+    "insuranceCovered": false
+  },
+
+  "civilianImpact": {
+    "evacuated": 340,
+    "injured": 12,
+    "missing": 0,
+    "publicExposureRisk": "HIGH"
+  },
+
+  "enemyActivity": {
+    "behaviorType": "AGGRESSIVE",
+    "targetPriority": ["civilians", "infrastructure"],
+    "attackPatterns": ["area_curse", "possession"],
+    "mobility": "HIGH",
+    "escalationRisk": "CRITICAL"
+  },
+
+  "environmentConditions": {
+    "weather": "CLEAR",
+    "timeOfDay": "NIGHT",
+    "visibility": "LOW",
+    "cursedEnergyDensity": 8.7
+  },
+
+  "operationTags": ["urban", "special-grade", "night-op"],
+  "supportUnits": ["Первый отдел", "Медицинская группа"],
+  "recommendations": ["Усилить патрулирование района", "Проверить канализацию на проклятия"],
+  "artifactsRecovered": ["Cursed Tool #4"],
+  "evacuationZones": ["Блок A", "Блок B"],
+  "statusEffects": ["Итадори — усталость", "Фусигуро — незначительные травмы"]
+}

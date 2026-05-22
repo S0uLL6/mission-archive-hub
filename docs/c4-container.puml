@@ -1,0 +1,18 @@
+@startuml C4-Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Mission Archive Hub — C4 уровень 2: Контейнеры
+
+Person(mage, "Маг", "Пользователь системы")
+
+System_Boundary(hub, "Mission Archive Hub") {
+    Container(browser, "Браузер пользователя", "Chrome / Safari", "Рендер Thymeleaf-страниц, формы загрузки, выбор типа отчёта")
+    Container(app, "Spring Boot приложение", "Java 21, Spring Boot 3, Thymeleaf", "Веб-сервер: парсинг входных данных, нормализация, JPA, формирование отчётов, REST API")
+    ContainerDb(db, "PostgreSQL", "Relational DB", "Хранение миссий, проклятий, участников, техник, временных событий")
+}
+
+Rel(mage, browser, "Открывает страницы")
+Rel(browser, app, "HTTP / multipart upload, GET /missions, GET /missions/{id}/report", "HTTPS")
+Rel(app, db, "JDBC, JPA-запросы", "JDBC")
+
+@enduml

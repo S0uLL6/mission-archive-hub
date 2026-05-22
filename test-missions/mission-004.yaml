@@ -1,0 +1,50 @@
+missionId: M-2024-088
+date: 2024-09-04
+location: Нагоя, район Сакаэ
+outcome: SUCCESS
+damageCost: 2300000
+missionAge: 2024-09-04T18:42:00
+note: Проклятие нейтрализовано в торговом центре, эвакуация прошла штатно
+
+curse:
+  name: Дух-собиратель
+  threatLevel: HIGH
+
+sorcerers:
+  - name: Маки Зенин
+    rank: GRADE_1
+  - name: Тодзи Фусигуро
+    rank: SPECIAL_GRADE
+
+techniques:
+  - name: Цепи небесного ограничения
+    type: WEAPON
+    owner: Тодзи Фусигуро
+    damage: 1800000
+  - name: Удар техника-разрушитель
+    type: ATTACK
+    owner: Маки Зенин
+    damage: 950000
+
+economicAssessment:
+  totalDamageCost: 2300000
+  infrastructureDamage: 1500000
+  commercialDamage: 700000
+  transportDamage: 100000
+  recoveryEstimateDays: 8
+  insuranceCovered: true
+
+civilianImpact:
+  evacuated: 1240
+  injured: 3
+  missing: 0
+  publicExposureRisk: MEDIUM
+
+operationTags:
+  - urban
+  - mall-incident
+  - daytime
+
+recommendations:
+  - Проверить камеры видеонаблюдения на следы проклятий
+  - Усилить патруль торговых центров

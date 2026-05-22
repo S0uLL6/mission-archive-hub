@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Архив миссий</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <a href="/" class="brand">⚡ Архив миссий <span class="muted">— Токийский магический колледж</span></a>
+    </div>
+</header>
+<main class="container">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <section class="card">
+        <h2>Загрузить миссию</h2>
+        <p class="muted">Поддерживаемые форматы: JSON, YAML, XML, TXT, LOG (или файл без расширения с MISSION_CREATED).</p>
+        <form method="post" enctype="multipart/form-data" action="/missions/upload" class="upload-form">
+            <input type="file" name="file" required/>
+            <button type="submit" class="btn btn-primary">Сохранить в архив</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Архив миссий <span class="muted" th:text="'(' + ${#lists.size(missions)} + ')'"></span></h2>
+        <div th:if="${#lists.isEmpty(missions)}" class="muted">Архив пуст. Загрузите первую миссию.</div>
+        <table th:if="${not #lists.isEmpty(missions)}" class="data-table">
+            <thead>
+                <tr>
+                    <th>ID миссии</th>
+                    <th>Дата</th>
+                    <th>Локация</th>
+                    <th>Исход</th>
+                    <th>Формат</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="m : ${missions}">
+                    <td><a th:href="@{'/missions/' + ${m.id}}" th:text="${m.missionId}"></a></td>
+                    <td th:text="${m.date}"></td>
+                    <td th:text="${m.location}"></td>
+                    <td>
+                        <span th:classappend="${m.outcome == 'SUCCESS'} ? 'badge badge-success' : 'badge badge-fail'"
+                              th:text="${m.outcome}"></span>
+                    </td>
+                    <td><span class="format-tag" th:text="${m.sourceFormat}"></span></td>
+                    <td class="row-actions">
+                        <a th:href="@{'/missions/' + ${m.id}}" class="btn btn-ghost">Открыть</a>
+                        <form th:action="@{'/missions/' + ${m.id} + '/delete'}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-ghost btn-danger"
+                                    onclick="return confirm('Удалить миссию из архива?');">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <span class="muted">ЛР3 ТТП · МИФИ · 2026 · mission-archive-hub</span>
+    </div>
+</footer>
+</body>
+</html>

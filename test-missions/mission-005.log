@@ -1,0 +1,13 @@
+MISSION_CREATED|M-2024-102|2024-12-02|Токио, район Асакуса
+CURSE_DETECTED|Призрачный коллектив|HIGH
+SORCERER_ASSIGNED|Юта Окоцу|SPECIAL_GRADE
+SORCERER_ASSIGNED|Мивы Кассуми|GRADE_3
+TECHNIQUE_USED|Рика — проклятая невеста|SUMMON|Юта Окоцу|2400000
+TECHNIQUE_USED|Удар Нового Тени|ATTACK|Мивы Кассуми|180000
+TIMELINE_EVENT|2024-12-02T20:00|ARRIVAL|Бригада прибыла на место
+TIMELINE_EVENT|2024-12-02T20:18|FIRST_ENGAGE|Первый контакт с проклятием
+TIMELINE_EVENT|2024-12-02T20:42|NEUTRALIZED|Проклятие уничтожено
+ENEMY_ACTION|AGGRESSIVE|burst_attack
+ENEMY_ACTION|AGGRESSIVE|area_curse
+CIVILIAN_IMPACT|evacuated=420|injured=7|missing=0
+MISSION_RESULT|SUCCESS|damageCost=3200000

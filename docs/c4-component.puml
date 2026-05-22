@@ -1,0 +1,51 @@
+@startuml C4-Component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Mission Archive Hub — C4 уровень 3: Компоненты Spring Boot приложения
+
+Container(browser, "Браузер пользователя", "")
+ContainerDb(db, "PostgreSQL", "")
+
+Container_Boundary(app, "Spring Boot приложение") {
+    Component(webController, "MissionWebController", "Spring MVC", "GET /, /missions/{id}, /missions/{id}/report; POST /missions/upload, /missions/{id}/delete")
+    Component(apiController, "MissionApiController", "Spring REST", "REST API /api/missions/* для внешних клиентов")
+    Component(exHandler, "GlobalExceptionHandler", "Spring @ControllerAdvice", "Возвращает корректные коды и тела ошибок")
+
+    Component(importService, "MissionImportService", "Spring @Service", "Принимает файл, выбирает парсер, нормализует, сохраняет / обновляет миссию")
+    Component(archiveService, "MissionArchiveService", "Spring @Service", "Чтение и удаление миссий, инициализация lazy-связей")
+    Component(reportService, "ReportService", "Spring @Service", "Собирает MissionReport (Strategy + Decorator)")
+
+    Component(parserRegistry, "ParserRegistry", "Spring @Component", "Реестр парсеров (Json/Xml/Yaml/Txt/Log)")
+    Component(parsers, "MissionParser реализации", "JsonMissionParser, XmlMissionParser, YamlMissionParser, TxtMissionParser, LogMissionParser", "Конвертация исходного формата в Mission")
+
+    Component(reports, "Report-стратегии", "SummaryReport, DetailedReport, RiskReport + StatisticsDecorator", "Strategy + Decorator: формирование секций отчёта")
+
+    Component(repo, "MissionRepository", "Spring Data JPA", "CRUD-операции и поиск по missionId")
+    Component(entities, "Доменные сущности", "Mission, Curse, Sorcerer, Technique, …", "JPA-аннотированные классы")
+
+    Component(templates, "Thymeleaf-шаблоны", "index.html, mission.html, report.html", "GUI-представление отчёта")
+}
+
+Rel(browser, webController, "HTTP-запросы", "HTTPS")
+Rel(browser, apiController, "REST", "HTTPS, JSON")
+Rel(webController, importService, "uploadMission()")
+Rel(webController, archiveService, "findAll(), findById()")
+Rel(webController, reportService, "generate()")
+Rel(webController, templates, "model + view")
+Rel(apiController, importService, "uploadMission()")
+Rel(apiController, archiveService, "findAll(), findById()")
+Rel(apiController, reportService, "generate()")
+
+Rel(importService, parserRegistry, "getParser(filename)")
+Rel(parserRegistry, parsers, "supports() / parse()")
+Rel(importService, repo, "save(), findByMissionId()")
+
+Rel(archiveService, repo, "findAll(), findById(), deleteById()")
+
+Rel(reportService, reports, "build(mission)")
+Rel(reports, entities, "читает поля")
+
+Rel(repo, entities, "JPA mapping")
+Rel(repo, db, "SQL via Hibernate", "JDBC")
+
+@enduml

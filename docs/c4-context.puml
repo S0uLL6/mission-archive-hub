@@ -1,0 +1,19 @@
+@startuml C4-Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Архивный веб-хаб миссий — C4 уровень 1: Контекст
+
+Person(mage, "Маг колледжа", "Загружает данные миссий, запрашивает отчёты")
+Person(admin, "Администратор архива", "Управляет архивом, удаляет устаревшие миссии")
+Person(externalMage, "Внешний маг / клиент", "Обращается через REST API")
+
+System(archive, "Mission Archive Hub", "Веб-приложение для долговременного хранения, обработки и формирования отчётов о миссиях колледжа")
+
+SystemDb(db, "Хранилище миссий (PostgreSQL)", "Реляционная БД, в которой лежат миссии и связанные сущности")
+
+Rel(mage, archive, "Загружает миссии (JSON/XML/YAML/TXT/LOG), просматривает архив, формирует отчёты", "HTTPS")
+Rel(admin, archive, "Управление архивом", "HTTPS")
+Rel(externalMage, archive, "REST-вызовы /api/missions", "HTTPS, JSON")
+Rel(archive, db, "Чтение/запись миссий", "JDBC")
+
+@enduml

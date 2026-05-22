@@ -1,0 +1,116 @@
+@startuml UML-Implementation
+title Имплементационная диаграмма классов (JPA-сущности)
+
+skinparam class {
+    BackgroundColor White
+    BorderColor #1e293b
+    HeaderBackgroundColor #dbeafe
+    AttributeFontSize 11
+}
+
+class Mission <<@Entity>> {
+    -id : Long
+    -missionId : String
+    -date : String
+    -location : String
+    -outcome : String
+    -damageCost : long
+    -note : String
+    -createdAt : Instant
+    -sourceFormat : String
+    --
+    -operationTags : List<String>
+    -supportUnits : List<String>
+    -recommendations : List<String>
+    -artifactsRecovered : List<String>
+    -evacuationZones : List<String>
+    -statusEffects : List<String>
+}
+
+class Curse <<@Entity>> {
+    -id : Long
+    -name : String
+    -threatLevel : String
+}
+
+class Sorcerer <<@Entity>> {
+    -id : Long
+    -name : String
+    -rank : String
+    -mission : Mission
+}
+
+class Technique <<@Entity>> {
+    -id : Long
+    -name : String
+    -type : String
+    -owner : String
+    -damage : long
+    -mission : Mission
+}
+
+class EconomicAssessment <<@Entity>> {
+    -id : Long
+    -totalDamageCost : long
+    -infrastructureDamage : long
+    -commercialDamage : long
+    -transportDamage : long
+    -recoveryEstimateDays : int
+    -insuranceCovered : boolean
+}
+
+class CivilianImpact <<@Entity>> {
+    -id : Long
+    -evacuated : int
+    -injured : int
+    -missing : int
+    -publicExposureRisk : String
+}
+
+class EnemyActivity <<@Entity>> {
+    -id : Long
+    -behaviorType : String
+    -mobility : String
+    -escalationRisk : String
+    -targetPriority : List<String>
+    -attackPatterns : List<String>
+}
+
+class EnvironmentConditions <<@Entity>> {
+    -id : Long
+    -weather : String
+    -timeOfDay : String
+    -visibility : String
+    -cursedEnergyDensity : double
+}
+
+class OperationTimelineEvent <<@Entity>> {
+    -id : Long
+    -timestamp : String
+    -type : String
+    -description : String
+    -mission : Mission
+}
+
+Mission "1" o-- "0..1" Curse                  : @OneToOne
+Mission "1" *-- "*" Sorcerer                  : @OneToMany\ncascade=ALL,\norphanRemoval
+Mission "1" *-- "*" Technique                 : @OneToMany\ncascade=ALL,\norphanRemoval
+Mission "1" o-- "0..1" EconomicAssessment     : @OneToOne
+Mission "1" o-- "0..1" CivilianImpact         : @OneToOne
+Mission "1" o-- "0..1" EnemyActivity          : @OneToOne
+Mission "1" o-- "0..1" EnvironmentConditions  : @OneToOne
+Mission "1" *-- "*" OperationTimelineEvent    : @OneToMany\ncascade=ALL
+
+note bottom of Mission
+  Списки строк хранятся
+  как @ElementCollection
+  в отдельных JOIN-таблицах:
+  mission_operation_tags,
+  mission_support_units,
+  mission_recommendations,
+  mission_artifacts,
+  mission_evacuation_zones,
+  mission_status_effects
+end note
+
+@enduml

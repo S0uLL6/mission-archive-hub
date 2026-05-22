@@ -1,0 +1,35 @@
+@startuml UML-Conceptual
+title Концептуальная модель домена
+
+skinparam class {
+    BackgroundColor White
+    BorderColor #1e293b
+    HeaderBackgroundColor #dbeafe
+}
+skinparam classAttributeIconSize 0
+hide circle
+
+class Mission {
+    missionId
+    date · location · outcome
+}
+
+class Curse
+class Sorcerer
+class Technique
+class EconomicAssessment
+class CivilianImpact
+class EnemyActivity
+class EnvironmentConditions
+class OperationTimelineEvent
+
+Mission "1" -- "0..1" Curse                    : цель операции
+Mission "1" *-- "*" Sorcerer                   : участники
+Mission "1" *-- "*" Technique                  : применённые техники
+Mission "1" -- "0..1" EconomicAssessment       : экономический ущерб
+Mission "1" -- "0..1" CivilianImpact           : гражданские
+Mission "1" -- "0..1" EnemyActivity            : противник
+Mission "1" -- "0..1" EnvironmentConditions    : условия среды
+Mission "1" *-- "*" OperationTimelineEvent     : хронология
+
+@enduml
